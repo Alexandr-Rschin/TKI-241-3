@@ -20,7 +20,7 @@ namespace miit::algebra
          * @param cols Количество столбцов матрицы
          * @param generator Ссылка на генератор заполнения
          */
-        Exercise(const std::size_t rows, const std::size_t cols, Generator &generator);
+       Exercise(const std::size_t rows, const std::size_t cols, const Generator &generator);
 
         /**
          * @brief Виртуальный деструктор
