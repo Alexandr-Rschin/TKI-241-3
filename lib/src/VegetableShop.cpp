@@ -96,11 +96,12 @@ std::vector<std::string> VegetableShop::getAssortmentByDate(const std::string &d
 
 std::string VegetableShop::getIncomeExpenseReport(const int productId) const
 {
-    const Product *product = findProductById(productId);
-    if (product == nullptr)
+    const Product *foundProduct = findProductById(productId);
+    if (foundProduct == nullptr)
     {
         return "Товар не найден";
     }
+    const Product &product = *foundProduct;
 
     int totalIncome = 0;
     int totalGoodIncome = 0;
@@ -125,12 +126,12 @@ std::string VegetableShop::getIncomeExpenseReport(const int productId) const
     }
 
     int remainder = totalGoodIncome - totalExpense;
-    return "Товар: " + product->getName() +
-           "\n   Приход всего: " + std::to_string(totalIncome) +
+    return "Товар: " + product.getName() +
+           "\n Приход всего: " + std::to_string(totalIncome) +
            " (годных: " + std::to_string(totalGoodIncome) +
            ", испорчено: " + std::to_string(totalSpoiled) + ")" +
-           "\n   Расход (продано): " + std::to_string(totalExpense) +
-           "\n   Остаток: " + std::to_string(remainder);
+           "\n Расход (продано): " + std::to_string(totalExpense) +
+           "\n Остаток: " + std::to_string(remainder);
 }
 
 int VegetableShop::getProfitByProduct(const int productId, const std::string &startDate, const std::string &endDate) const
@@ -147,7 +148,10 @@ int VegetableShop::getProfitByProduct(const int productId, const std::string &st
 
 std::pair<double, double> VegetableShop::getQualityPercentRatio(const int productId) const
 {
-    int total = 0;
+    int
+
+
+otal = 0;
     int good = 0;
     int spoiled = 0;
 
@@ -182,4 +186,4 @@ int VegetableShop::getSoldQuantity(const int productId, const std::string &start
         }
     }
     return sold;
-}
+} t
