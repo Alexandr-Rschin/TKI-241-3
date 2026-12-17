@@ -10,6 +10,20 @@
 
 using namespace miit::algebra;
 
+namespace {
+
+constexpr int RANDOM_MIN = -10;
+constexpr int RANDOM_MAX = 10;
+
+enum FillOption {
+    FILL_RANDOM = 1,
+    FILL_ISTREAM = 2,
+    FILL_ZEROS = 3,
+    FILL_CONST = 4
+};
+
+}
+
 /**
  * @brief Точка входа в демонстрационную программу (Вариант 14)
  * @return 0 при успешном завершении
@@ -27,51 +41,57 @@ int main()
 
     int choice = 0;
     std::cout << "Выберите способ заполнения:\n"
-              << "1 - Случайные числа (-10..10)\n"
-              << "2 - Ввод с клавиатуры\n"
-              << "3 - Заполнение нулями\n"
-              << "4 - Заполнение константой\n"
+              << FILL_RANDOM << " - Случайные числа (" << RANDOM_MIN << ".." << RANDOM_MAX << ")\n"
+              << FILL_ISTREAM << " - Ввод с клавиатуры\n"
+              << FILL_ZEROS << " - Заполнение нулями\n"
+              << FILL_CONST << " - Заполнение константой\n"
               << "Ваш выбор: ";
     std::cin >> choice;
 
-    std::unique_ptr<Generator> generator;
-    if (choice == 1)
+    std::unique_ptr<Generator> generator = nullptr;
+
+    switch (choice)
     {
-        generator = std::make_unique<RandomGenerator>(-10, 10);
+    case FILL_RANDOM:
+    {
+        generator = std::make_unique<RandomGenerator>(RANDOM_MIN, RANDOM_MAX);
+        break;
     }
-    else if (choice == 2)
+    case FILL_ISTREAM:
     {
         std::cout << "Введите " << (rows * cols) << " целых чисел:\n";
         generator = std::make_unique<IStreamGenerator>(std::cin);
+        break;
     }
-    else if (choice == 3)
+    case FILL_ZEROS:
     {
         generator = std::make_unique<ZeroGenerator>();
+        break;
     }
-    else
+    case FILL_CONST:
+    default:
     {
         int c = 0;
-        std::cout << "Введите константное значение: ";
+        std::cout << "Введите значение: ";
         std::cin >> c;
         generator = std::make_unique<ConstGenerator>(c);
+        break;
+    }
     }
 
-    Task1 task1(rows, cols, *generator);
+    Task1 task1(rows, cols, @id46388415 (*generator));
     Matrix<int> initialMatrix = task1.getMatrix();
 
-    std::cout << "\n=== Исходная матрица ===\n"
-              << initialMatrix << "\n";
+    std::cout << "\nИсходная матрица\n"<< initialMatrix << "\n";
 
     task1.solve();
-    std::cout << "\n=== Задача 1 (нечетные элементы заменены на 0) ===\n"
-              << task1.getMatrix() << "\n";
+    std::cout << "\nЗадача 1\n"<< task1.getMatrix() << "\n";
 
     ZeroGenerator dummyGen;
     Task2 task2(rows, cols, dummyGen);
     task2.setMatrix(task1.getMatrix());
     task2.solve();
-    std::cout << "\n=== Задача 2 (вставка первого столбца после столбцов с 0) ===\n"
-              << task2.getMatrix() << "\n";
+    std::cout << "\nЗадача 2\n"<< task2.getMatrix() << "\n";
 
     return 0;
 }
